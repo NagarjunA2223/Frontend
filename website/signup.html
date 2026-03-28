@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up | PhysioTrack AI</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+</head>
+<body class="auth-page">
+    <a href="index.html" class="logo" style="position: absolute; top: 40px; left: 40px;">
+        <div class="logo-icon"><i class="fas fa-plus"></i></div>
+        PhysioTrack AI
+    </a>
+
+    <div class="auth-card glass fade-in">
+        <div class="auth-header">
+            <h2>Get Started</h2>
+            <p>Create your account to access expert care</p>
+        </div>
+
+        <div class="role-selector">
+            <div class="role-option active" data-role="PATIENT">Patient</div>
+            <div class="role-option" data-role="THERAPIST">Therapist</div>
+        </div>
+
+        <form id="signup-form">
+            <div class="form-group">
+                <label for="name">Full Name</label>
+                <input type="text" id="name" placeholder="John Doe" required>
+            </div>
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" placeholder="name@example.com" required>
+            </div>
+            <div class="form-group">
+                <label for="phone">Phone Number</label>
+                <input type="tel" id="phone" placeholder="+91 9876543210" required>
+            </div>
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" placeholder="••••••••" required minlength="8">
+                <div id="password-strength" style="margin-top: 10px;">
+                    <div style="display: flex; gap: 4px; margin-bottom: 8px;">
+                        <div class="strength-bar" id="str-bar-1" style="flex:1; height:4px; border-radius:2px; background:#e0e0e0; transition: background 0.3s;"></div>
+                        <div class="strength-bar" id="str-bar-2" style="flex:1; height:4px; border-radius:2px; background:#e0e0e0; transition: background 0.3s;"></div>
+                        <div class="strength-bar" id="str-bar-3" style="flex:1; height:4px; border-radius:2px; background:#e0e0e0; transition: background 0.3s;"></div>
+                        <div class="strength-bar" id="str-bar-4" style="flex:1; height:4px; border-radius:2px; background:#e0e0e0; transition: background 0.3s;"></div>
+                        <div class="strength-bar" id="str-bar-5" style="flex:1; height:4px; border-radius:2px; background:#e0e0e0; transition: background 0.3s;"></div>
+                    </div>
+                    <p id="strength-text" style="font-size: 0.8rem; font-weight: 600; margin: 0 0 6px 0; color: var(--text-gray);"></p>
+                    <ul style="list-style: none; padding: 0; margin: 0; font-size: 0.78rem;">
+                        <li id="rule-length" style="color: #aaa; transition: color 0.3s;">✗ At least 8 characters</li>
+                        <li id="rule-upper" style="color: #aaa; transition: color 0.3s;">✗ One uppercase letter (A-Z)</li>
+                        <li id="rule-lower" style="color: #aaa; transition: color 0.3s;">✗ One lowercase letter (a-z)</li>
+                        <li id="rule-number" style="color: #aaa; transition: color 0.3s;">✗ One number (0-9)</li>
+                        <li id="rule-special" style="color: #aaa; transition: color 0.3s;">✗ One special character (!@#$%^&*)</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="confirm-password">Confirm Password</label>
+                <input type="password" id="confirm-password" placeholder="••••••••" required>
+                <p id="password-match-msg" style="font-size: 0.78rem; margin-top: 4px; font-weight: 600; display: none;"></p>
+            </div>
+            <div style="margin-bottom: 25px; display: flex; align-items: flex-start; gap: 10px;">
+                <input type="checkbox" id="terms" required style="width: auto; margin-top: 4px;">
+                <label for="terms" style="font-weight: 500; font-size: 0.85rem; color: var(--text-gray);">
+                    I agree to the <a href="#" style="color: var(--primary);">Terms of Service</a> and <a href="#" style="color: var(--primary);">Privacy Policy</a>.
+                </label>
+            </div>
+            <div id="therapist-fields" style="display: none;">
+                <div class="form-group">
+                    <label for="specialty">Specialty</label>
+                    <input type="text" id="specialty" placeholder="e.g. Orthopedic Specialist">
+                </div>
+                <div class="form-group">
+                    <label for="experience">Experience (Years)</label>
+                    <input type="number" id="experience" placeholder="e.g. 5">
+                </div>
+                <div class="form-group">
+                    <label for="price">Session Price (₹)</label>
+                    <input type="number" id="price" placeholder="e.g. 800">
+                </div>
+                <div class="row" style="display: flex; gap: 15px;">
+                    <div class="form-group" style="flex: 1;">
+                        <label for="city">City</label>
+                        <input type="text" id="city" placeholder="e.g. Chennai">
+                    </div>
+                    <div class="form-group" style="flex: 1;">
+                        <label for="area">Area</label>
+                        <input type="text" id="area" placeholder="e.g. Adyar">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="hospital">Hospital/Clinic Name</label>
+                    <input type="text" id="hospital" placeholder="e.g. Apollo Hospital">
+                </div>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width: 100%; padding: 16px;">Create Account</button>
+        </form>
+
+        <p class="auth-footer">
+            Already have an account? <a href="login.html">Sign In</a>
+        </p>
+    </div>
+</body>
+</html>

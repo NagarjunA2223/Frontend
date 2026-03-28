@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Dashboard | PhysioTrack AI</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/api.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+    <style>
+        .dashboard-container { padding: 120px 0 80px; }
+        .dashboard-grid { display: grid; grid-template-columns: 280px 1fr; gap: 40px; }
+        .sidebar-nav { list-style: none; }
+        .sidebar-nav li { margin-bottom: 10px; }
+        .sidebar-nav a { display: flex; align-items: center; gap: 15px; padding: 15px 20px; border-radius: 15px; text-decoration: none; color: var(--text-black); font-weight: 600; transition: 0.3s; }
+        .sidebar-nav a.active { background: var(--primary); color: white; }
+        .sidebar-nav a:hover:not(.active) { background: var(--primary-light); color: var(--primary); }
+        .stat-card { padding: 25px; border-radius: 20px; text-align: center; flex: 1; }
+        .stat-card i { font-size: 2rem; color: var(--primary); margin-bottom: 15px; }
+        .stat-card h4 { font-size: 0.9rem; color: var(--text-gray); margin-bottom: 5px; }
+        .stat-card span { font-size: 1.5rem; font-weight: 800; }
+        .appointment-card { display: flex; justify-content: space-between; align-items: center; padding: 20px; border-radius: 20px; margin-bottom: 15px; }
+        .appointment-info { display: flex; align-items: center; gap: 20px; }
+        .status-badge { padding: 5px 12px; border-radius: 8px; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; }
+        .status-upcoming { background: var(--primary-light); color: var(--primary); }
+        .status-completed { background: #E8F5E9; color: var(--secondary); }
+    </style>
+</head>
+<body>
+    <nav id="navbar" class="scrolled">
+        <div class="container" style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+            <a href="index.html" class="logo">
+                <div class="logo-icon"><i class="fas fa-plus"></i></div>
+                PhysioTrack AI
+            </a>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="search.html">Find a Therapist</a></li>
+                <li class="auth-only"><a href="#" id="logout-btn" class="btn btn-outline">Logout</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container dashboard-container">
+        <div class="dashboard-grid">
+            <aside>
+                <div class="glass" style="padding: 30px; border-radius: 24px;">
+                    <div id="user-profile" style="text-align: center; margin-bottom: 30px;">
+                        <div style="width: 80px; height: 80px; background: var(--primary-light); border-radius: 50%; margin: 0 auto 15px; display: flex; align-items: center; justify-content: center; font-size: 2rem; color: var(--primary);">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <h3 id="profile-name">Patient Name</h3>
+                        <p id="profile-email" style="color: var(--text-gray); font-size: 0.9rem;">email@example.com</p>
+                    </div>
+                    <ul class="sidebar-nav">
+                        <li><a href="#" class="active" data-tab="appointments"><i class="fas fa-calendar-check"></i> Appointments</a></li>
+                        <li><a href="#" data-tab="health"><i class="fas fa-heart-pulse"></i> Health Status</a></li>
+                        <li><a href="#" data-tab="ai-assistant"><i class="fas fa-robot"></i> AI Assistant</a></li>
+                        <li><a href="#" data-tab="competitions"><i class="fas fa-trophy"></i> Competitions</a></li>
+                        <li><a href="#" data-tab="reminders"><i class="fas fa-bell"></i> Daily Reminders</a></li>
+                        <li><a href="#" data-tab="profile"><i class="fas fa-user-gear"></i> Profile Settings</a></li>
+                    </ul>
+                </div>
+            </aside>
+
+            <section id="dashboard-content">
+                <!-- Appointments Tab -->
+                <div id="tab-appointments" class="tab-content active fade-in">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px;">
+                        <h2>My Appointments</h2>
+                        <a href="search.html" class="btn btn-primary btn-sm">+ New Booking</a>
+                    </div>
+                    
+                    <div style="display: flex; gap: 20px; margin-bottom: 25px;">
+                        <div class="stat-card glass">
+                            <i class="fas fa-clock"></i>
+                            <h4>Upcoming</h4>
+                            <span id="stat-upcoming">0</span>
+                        </div>
+                        <div class="stat-card glass">
+                            <i class="fas fa-check-double"></i>
+                            <h4>Completed</h4>
+                            <span id="stat-completed">0</span>
+                        </div>
+                        <!-- Today's Routine Widget -->
+                        <div class="stat-card glass" style="flex: 2; text-align: left; position: relative; overflow: hidden;">
+                            <div style="position: absolute; right: -10px; top: -10px; font-size: 5rem; color: var(--primary); opacity: 0.05;">
+                                <i class="fas fa-running"></i>
+                            </div>
+                            <h4 style="display: flex; justify-content: space-between; align-items: center;">
+                                Today's Routine
+                                <span id="routine-progress" style="font-size: 0.75rem; background: var(--primary); color: white; padding: 2px 8px; border-radius: 10px;">0/0</span>
+                            </h4>
+                            <div id="routine-preview" style="margin-top: 10px; font-size: 0.85rem;">
+                                <p style="color: var(--text-gray);">No exercises assigned today.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="booking-nav">
+                        <button class="booking-nav-btn active" data-booking-tab="active">Active Sessions</button>
+                        <button class="booking-nav-btn" data-booking-tab="history">Booking History</button>
+                    </div>
+
+                    <div id="appointments-list">
+                        <div class="loading">Fetching your appointments...</div>
+                    </div>
+                </div>
+
+                <!-- Health Status Tab -->
+                <div id="tab-health" class="tab-content fade-in" style="display: none;">
+                    <h2>Health Progress</h2>
+                    <div class="glass" style="padding: 30px; border-radius: 24px; margin-top: 20px;">
+                        <div id="health-metrics-container" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px;">
+                            <div class="loading">Loading your health data...</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- AI Assistant Tab -->
+                <div id="tab-ai-assistant" class="tab-content fade-in" style="display: none;">
+                    <h2>AI Health Assistant</h2>
+                    <div class="glass" style="padding: 0; border-radius: 24px; margin-top: 20px; overflow: hidden; height: 500px; display: flex; flex-direction: column;">
+                        <div id="ai-chat-messages" style="flex: 1; padding: 25px; overflow-y: auto; background: rgba(255,255,255,0.05);">
+                            <div class="ai-bubble">Hello! I'm your PhysioTrack AI. How can I help with your recovery today?</div>
+                        </div>
+                        <div style="padding: 20px; border-top: 1px solid rgba(0,0,0,0.05); display: flex; gap: 10px;">
+                            <input type="text" id="ai-input" placeholder="Ask about exercises, pain, or progress..." style="flex: 1; padding: 12px 20px; border-radius: 15px; border: 1px solid var(--primary-light); background: white;">
+                            <button id="ai-send-btn" class="btn btn-primary" style="padding: 12px 25px;"><i class="fas fa-paper-plane"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Competitions Tab -->
+                <div id="tab-competitions" class="tab-content fade-in" style="display: none;">
+                    <h2>Recovery Competitions</h2>
+                    <div id="competitions-list" style="margin-top: 20px;">
+                        <div class="loading">Finding active competitions...</div>
+                    </div>
+                </div>
+
+                <!-- Reminders Tab -->
+                <div id="tab-reminders" class="tab-content fade-in" style="display: none;">
+                    <h2>My Daily Reminders</h2>
+                    <div class="glass" style="padding: 30px; border-radius: 24px; margin-top: 20px;">
+                        <div id="reminders-list">
+                            <div class="loading">Fetching your reminders...</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Leaderboard Modal -->
+    <div id="leaderboard-modal" class="modal" style="display: none; position: fixed; z-index: 2000; left: 0; top: 0; width: 100%; height: 100%; overflow: auto; background-color: rgba(0,0,0,0.5); backdrop-filter: blur(5px);">
+        <div class="glass-card fade-in" style="background: white; margin: 10% auto; padding: 30px; border-radius: 24px; width: 80%; max-width: 600px; box-shadow: 0 20px 50px rgba(0,0,0,0.2);">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px;">
+                <h2 id="leaderboard-title">Competition Leaderboard</h2>
+                <button onclick="closeLeaderboard()" style="background: none; border: none; font-size: 1.5rem; cursor: pointer; color: var(--text-gray);">&times;</button>
+            </div>
+            <div id="leaderboard-content" style="max-height: 400px; overflow-y: auto;">
+                <div class="loading">Loading rankings...</div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+</html>

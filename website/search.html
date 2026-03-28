@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Find a Therapist | PhysioTrack AI</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/api.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+</head>
+<body>
+    <nav id="navbar" class="scrolled">
+        <div class="container" style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+            <a href="index.html" class="logo">
+                <div class="logo-icon"><i class="fas fa-plus"></i></div>
+                PhysioTrack AI
+            </a>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="search.html" style="color: var(--primary);">Find a Therapist</a></li>
+                <li class="auth-only"><a href="dashboard.html">Dashboard</a></li>
+                <li class="guest-only"><a href="login.html" class="btn btn-outline">Login</a></li>
+                <li class="guest-only"><a href="signup.html" class="btn btn-primary">Sign Up</a></li>
+                <li class="auth-only"><a href="#" id="logout-btn" class="btn btn-outline">Logout</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="search-header-bg">
+        <div class="container">
+            <h1>Find Your Perfect <span>Physiotherapist</span></h1>
+            <p style="margin-top: 10px; opacity: 0.9;">Book a professional session in minutes</p>
+        </div>
+    </header>
+
+    <main class="container search-container">
+        <div class="search-bar glass">
+            <div class="search-input">
+                <i class="fas fa-search" style="color: var(--primary);"></i>
+                <input type="text" id="search-query" placeholder="Search by name or specialty...">
+            </div>
+            <div class="search-input">
+                <i class="fas fa-location-dot" style="color: var(--primary);"></i>
+                <select id="search-city">
+                    <option value="">All Cities</option>
+                    <option value="Chennai">Chennai</option>
+                    <option value="Hyderabad">Hyderabad</option>
+                    <option value="Bengaluru">Bengaluru</option>
+                    <option value="Mumbai">Mumbai</option>
+                    <option value="Delhi">Delhi</option>
+                </select>
+            </div>
+            <div class="search-input">
+                <i class="fas fa-map-marker-alt" style="color: var(--primary);"></i>
+                <input type="text" id="search-area" placeholder="Area (e.g. Adyar)">
+            </div>
+            <button id="search-btn" class="btn btn-primary">Find Doctors</button>
+        </div>
+
+        <div class="therapist-grid" id="therapist-list">
+            <!-- Dynamic content -->
+            <div class="loading">Loading therapists...</div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-bottom" style="border-top: none;">
+                <p>&copy; 2026 PhysioTrack AI Solutions. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/search.js"></script>
+</body>
+</html>

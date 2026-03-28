@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PhysioTrack AI | Premium Home Care Physiotherapy</title>
+    <meta name="description" content="Book expert physiotherapists for premium home care. PhysioTrack AI connects you with the best specialists in your city.">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/api.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+</head>
+<body>
+    <nav id="navbar">
+        <div class="container" style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-plus"></i>
+                </div>
+                PhysioTrack AI
+            </a>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="search.html">Find a Therapist</a></li>
+                <li class="auth-only"><a href="dashboard.html">Dashboard</a></li>
+                <li class="guest-only"><a href="login.html" class="btn btn-outline">Login</a></li>
+                <li class="guest-only"><a href="signup.html" class="btn btn-primary">Sign Up</a></li>
+                <li class="auth-only"><a href="#" id="logout-btn" class="btn btn-outline">Logout</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="hero container">
+        <div class="hero-content fade-in">
+            <h1>Expert Care at Your <span>Doorstep</span></h1>
+            <p>PhysioTrack AI provides premium home-based physiotherapy services tailored to your recovery needs. Professional therapists, personalized plans, and AI-driven progress tracking.</p>
+            <div class="hero-btns">
+                <a href="search.html" class="btn btn-primary">Book a Session</a>
+                <a href="signup.html" class="btn btn-outline">Join as Therapist</a>
+            </div>
+        </div>
+        <div class="hero-image fade-in" style="animation-delay: 0.3s;">
+            <div class="phone-mockup">
+                <div class="phone-screen">
+                    <i class="fas fa-heart-pulse" style="font-size: 80px; margin-bottom: 20px;"></i>
+                    <h2 style="font-size: 28px; margin-bottom: 10px;">PhysioTrack AI</h2>
+                    <p style="opacity: 0.8; font-weight: 500;">Premium Home Care</p>
+                    <div style="margin-top: 40px; width: 40px; height: 4px; background: white; border-radius: 2px;"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="features" class="container">
+        <div class="section-header fade-in">
+            <h2>Why Choose PhysioTrack AI?</h2>
+            <p>We combine modern technology with expert medical care to ensure your fastest path to recovery.</p>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card glass fade-in" style="animation-delay: 0.1s;">
+                <div class="feature-icon"><i class="fas fa-user-md"></i></div>
+                <h3>Expert Therapists</h3>
+                <p>All our therapists are highly qualified, background-checked, and specialized in various disciplines.</p>
+            </div>
+            <div class="feature-card glass fade-in" style="animation-delay: 0.2s;">
+                <div class="feature-icon"><i class="fas fa-house-chimney"></i></div>
+                <h3>Home Comfort</h3>
+                <p>Skip the commute. Get professional therapy in the comfort and safety of your own home.</p>
+            </div>
+            <div class="feature-card glass fade-in" style="animation-delay: 0.3s;">
+                <div class="feature-icon"><i class="fas fa-shield-halved"></i></div>
+                <h3>Secure Booking</h3>
+                <p>Verified professionals and secure payments with real-time OTP verification for your safety.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="featured-therapists" class="container">
+        <div class="section-header fade-in">
+            <h2>Top Rated Therapists</h2>
+            <p>Our most trusted experts ready to help you recover faster.</p>
+        </div>
+        <div class="therapist-grid" id="featured-therapists-list">
+            <!-- Dynamic content -->
+            <div class="loading">Loading therapists...</div>
+        </div>
+        <div style="text-align: center; margin-top: 50px;">
+            <a href="search.html" class="btn btn-outline">View All Therapists</a>
+        </div>
+    </section>
+
+    <section style="background: var(--white); padding: 80px 0;">
+        <div class="container" style="display: flex; align-items: center; gap: 60px; flex-wrap: wrap;">
+            <div style="flex: 1; min-width: 300px;">
+                <h2 style="font-size: 2.5rem; margin-bottom: 25px;">Track Your Progress in Real-Time</h2>
+                <p style="color: var(--text-gray); font-size: 1.1rem; margin-bottom: 30px;">Our mobile app allows you to view your upcoming sessions, track health metrics, and communicate directly with your therapist.</p>
+                <div style="display: flex; gap: 20px;">
+                    <button class="btn btn-primary"><i class="fab fa-apple"></i> App Store</button>
+                    <button class="btn btn-primary"><i class="fab fa-google-play"></i> Play Store</button>
+                </div>
+            </div>
+            <div style="flex: 1; min-width: 300px; text-align: center;">
+                 <i class="fas fa-chart-line" style="font-size: 15rem; color: var(--primary); opacity: 0.1;"></i>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col" style="grid-column: span 2;">
+                    <a href="#" class="logo" style="color: white; margin-bottom: 25px;">
+                        <div class="logo-icon"><i class="fas fa-plus"></i></div>
+                        PhysioTrack AI
+                    </a>
+                    <p style="color: #7F8C8D; margin-top: 15px;">Setting a new standard for home-based physiotherapy across India. Quality care, just a tap away.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Press</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">Contact Support</a></li>
+                        <li><a href="#">Safety Center</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Legal</h4>
+                    <ul>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Cookie Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 PhysioTrack AI Solutions. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
